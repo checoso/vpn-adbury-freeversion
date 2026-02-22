@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activar VPN</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #0f172a;
+        font-family: Arial, sans-serif;
+        color: white;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 40px;
+        font-weight: 500;
+    }
+
+    .vpn-button {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        background-color: #b91c1c;
+        color: white;
+        transition: 0.3s ease;
+    }
+
+    .vpn-button.active {
+        background-color: #16a34a;
+    }
+
+    .vpn-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .status {
+        margin-top: 40px;
+        font-size: 18px;
+        min-height: 30px;
+        opacity: 0.9;
+    }
+
+    .logs {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.7;
+        max-width: 400px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Conexión VPN</h1>
+
+<button class="vpn-button" id="vpnButton">Activar VPN</button>
+
+<div class="status" id="statusText">Estado: Desconectado</div>
+<div class="logs" id="logs"></div>
+
+<script>
+    const button = document.getElementById("vpnButton");
+    const statusText = document.getElementById("statusText");
+    const logs = document.getElementById("logs");
+
+    const steps = [
+        "Conectando con servidor seguro...",
+        "Autenticando credenciales...",
+        "Asignando IP privada...",
+        "Cifrando tráfico...",
+        "Modificando apariencia de red...",
+        "Estableciendo túnel seguro...",
+        "Verificando conexión...",
+        "Aplicando cambios finales..."
+    ];
+
+    button.addEventListener("click", () => {
+
+        if (button.classList.contains("active")) {
+            // Desactivar
+            button.classList.remove("active");
+            button.textContent = "Activar VPN";
+            statusText.textContent = "Estado: Desconectado";
+            logs.innerHTML = "";
+            return;
+        }
+
+        // Simulación de conexión
+        button.disabled = true;
+        statusText.textContent = "Estado: Conectando...";
+        logs.innerHTML = "";
+
+        let index = 0;
+
+        const interval = setInterval(() => {
+            if (index < steps.length) {
+                const line = document.createElement("div");
+                line.textContent = steps[index];
+                logs.appendChild(line);
+                index++;
+            } else {
+                clearInterval(interval);
+
+                button.disabled = false;
+                button.classList.add("active");
+                button.textContent = "VPN Activada";
+                statusText.textContent = "Estado: Conectado";
+            }
+        }, 1250); // 8 pasos x 1.25s ≈ 10 segundos
+    });
+</script>
+
+</body>
+</html>
